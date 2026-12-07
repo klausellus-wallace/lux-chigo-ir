@@ -138,7 +138,7 @@ Hinweis: Die Fixture-Filter in `build_fixtures.py::keep()` werfen Frames mit b5 
 
 1. Gesendeter Frame A mit MUTE an: Reagiert das Gerät (leiserer Betrieb laut #1528)?
 2. Display-Bit senden: Geht die Anzeige aus?
-3. **Bit-Mark-Timing:** `protocol.h` sendet `BIT_MARK_US = 243`. In den Rohmitschnitten sind die Marks aber **~520–580 µs**, die 0-Spaces ~240–300 µs und die 1-Spaces ~1065 µs. Die Doku hat Mark und 0-Space offenbar verwechselt. TCL nutzt 500 µs Mark und 325 µs Zero-Space. Laut Code-Kommentar (2026-07-23) funktioniert das Senden live, also toleriert das Gerät die Abweichung. Trotzdem auf ~500 µs Mark / ~280 µs Zero-Space umstellen und **live testen**, bevor das gemerged wird.
+3. **Bit-Mark-Timing — erledigt 2026-12-07:** Mark auf 550 µs gesetzt (Zero-Space bleibt 243 µs), live bestätigt: alle Befehle kamen an. Ursprüngliche Notiz: `protocol.h` sendet `BIT_MARK_US = 243`. In den Rohmitschnitten sind die Marks aber **~520–580 µs**, die 0-Spaces ~240–300 µs und die 1-Spaces ~1065 µs. Die Doku hat Mark und 0-Space offenbar verwechselt. TCL nutzt 500 µs Mark und 325 µs Zero-Space. Laut Code-Kommentar (2026-07-23) funktioniert das Senden live, also toleriert das Gerät die Abweichung. Trotzdem auf ~500 µs Mark / ~280 µs Zero-Space umstellen und **live testen**, bevor das gemerged wird.
 4. MUTE etwa 6× mit Zeitprotokoll mitschneiden, um das Frame-A-Bit endgültig zu bestätigen.
 5. Byte 5 im Frame B ohne 0x04 senden: Quittiert das Gerät dann ohne Piepen?
 6. Timer mit 3 bekannten Zeiten mitschneiden (z. B. 0,5 h / 1 h / 10 h), On- und Off-Timer getrennt. Dabei Byte 8 0x02 (TimerIndicator) und b4 beobachten.

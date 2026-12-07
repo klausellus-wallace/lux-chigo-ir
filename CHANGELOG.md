@@ -11,6 +11,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   called. Confirmed live by sound and power draw.
 
 ### Fixed
+- TX bit mark 243 → 550 µs. The original remote sends ~550 µs marks; with
+  243 µs the AC ignored many commands. Confirmed live on 2026-12-07.
+- Docs: byte 8 is a bit-field; fan and swing-V combine (e.g. `0x5c`).
 - Docs: the periodic-resend example in `troubleshooting.md` called the
   protected `transmit_state()` and could not compile; it now uses
   `ifeel_interval:`.

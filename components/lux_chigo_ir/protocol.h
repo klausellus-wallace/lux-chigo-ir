@@ -4,10 +4,11 @@
 namespace esphome {
 namespace lux_chigo_ir {
 
-// Wire timings, µs (means across 39 sample frames)
+// Wire timings, µs. Measured from the original remote: tests/captures/*.log
+// and a live capture on 2026-12-07 (bit mark median 551-574 µs).
 constexpr uint32_t HEADER_MARK_US      = 3145;
 constexpr uint32_t HEADER_SPACE_US     = 1560;
-constexpr uint32_t BIT_MARK_US         = 243;
+constexpr uint32_t BIT_MARK_US         = 550;   // was 243 (= zero space, copied by mistake)
 constexpr uint32_t BIT_SPACE_ZERO_US   = 243;
 constexpr uint32_t BIT_SPACE_ONE_US    = 1063;
 constexpr uint32_t FRAME_GAP_US        = 200000;   // 200 ms A → B

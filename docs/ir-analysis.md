@@ -15,7 +15,9 @@ commands and classify each button from **labeled** captures.
   HA entities in the example YAML. Not yet tested on hardware: check that the
   timed sends arrive, stay silent, and that turning I-FEEL off returns the AC
   to its own sensor.
-- The TX timing change stays a separate, later decision.
+- **TX bit mark fixed (2026-12-07):** 243 → 550 µs, matching the remote
+  (median 551–574 µs in every capture). With 243 µs the AC ignored many
+  commands; with 550 µs it applied every command in a live test.
 
 The capture workflow below still applies to the open questions. Before any
 flash, check the HA temperature entity in the device YAML.

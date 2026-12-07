@@ -19,7 +19,8 @@ Carrier: 38 kHz, duty 50 %.
 
 Bit encoding (µs):
 - Header: 3145 mark, 1560 space
-- Bit mark (constant): 243
+- Bit mark (constant): 550 (remote measured at 520–580; the old value 243
+  was the zero space copied by mistake, and the AC ignored many such frames)
 - Bit space 0: 243
 - Bit space 1: 1063
 - Trailing mark after last bit: one bit mark
@@ -133,8 +134,11 @@ Temperature 16..31 °C maps to a 4-bit code stored in the upper nibble:
 Equivalent formula: `nibble = bit_reverse_4(31 - temp)`. The lower nibble
 is always 0.
 
-### Byte 8 — auxiliary single-slot
-Byte 8 holds one of six mutually exclusive values:
+### Byte 8 — fan + swing-V bit-field, sleep sentinel
+Fan speed uses the top bits (mask `0xe0`), swing-V the bits `0x1c`. The two
+combine by OR, e.g. `0x5c` = fan LOW + swing-V, `0xdc` = MED + swing-V,
+`0xbc` = HIGH + swing-V (live capture 2026-12-07). Only sleep (`0x80`) is an
+exclusive sentinel. Base values:
 
 | Value | Meaning |
 |---|---|
@@ -145,8 +149,7 @@ Byte 8 holds one of six mutually exclusive values:
 | 0x1c | swing-V active |
 | 0x80 | sleep active |
 
-Sleep, swing-V, and non-AUTO fan cannot combine. The most recently
-selected feature wins.
+Sleep cannot combine with fan or swing-V bits.
 
 ### Bytes 9, 10 — reserved
 Always `0x00` in non-timer frames.
